@@ -69,6 +69,7 @@
   GitlabLogo/gitlab_logo.png,
   CodebergLogo/codeberg_logo.png,
   GitLogo/git_logo.png,
+  GitG/gitg.png,
   Hazard/hazard.png,
   Heart/heart.jpg,
   ISEM/ISEM.png,
@@ -83,7 +84,6 @@
   PullRequestButton/pull_request_button.jpg,
   Regina/regina.jpg,
   Relief/relief.jpg,
-  RStudioExtension/rstudio_extension.png,
   Siciliana/siciliana.jpg,
   Skull/skull.pdf,
   Surprise/surprise.jpg,
@@ -180,18 +180,18 @@
 
     \node[anchor=north, below=20 of git] (console)
       {\PicConsoleGit{!}{\U}};
-    \node[below=-5 of console, scale=\LargeScale] (cl)
+    \node[below=0.5 of console, inner sep=0, scale=\LargeScale] (cl)
       {command-line console};
 
     \node[anchor=east, left=30 of console] (vscode)
       {\PicVSCodeExtension{!}{\U}};
-    \node[scale=\LargeScale, anchor=base west] at (vscode.west |- cl.base)
-      {VSCode extension};
+    \node[scale=\LargeScale, anchor=north west, align=center, inner sep=0,
+    below=0.5 of vscode] {IDE extensions:\\VSCode / Positron..};
 
-    \node[anchor=west, right=30 of console] (rstudio)
-      {\PicRStudioExtension{!}{\U}};
-    \node[scale=\LargeScale, anchor=base east, inner sep=0] at (rstudio.east |- cl.base)
-      {\st{RStudio} Positron extension};
+    \node[anchor=west, right=30 of console] (guiapp)
+      {\PicGitG{!}{\U}};
+    \node[scale=\LargeScale, anchor=north east, inner sep=0, align=center,
+      below=0.5 of guiapp] {Desktop GUI apps:\\GitG / Tortoise / Kraken..};
 
     \node[below=100 of vscode, anchor=south] (github)
       {\PicGithubLogo{1.5\U}{!}};
@@ -199,14 +199,14 @@
     \node[below=80 of console, anchor=south] (gitlab)
       {\PicGitlabLogo{1.5\U}{!}};
 
-    \node[below=105 of rstudio, anchor=south] (codeberg)
+    \node[below=105 of guiapp, anchor=south] (codeberg)
       {\PicCodebergLogo{1\U}{!}};
 
     \begin{scope}[every path/.style={-Stealth, line width=2, Dark4}]
       \draw (vscode.north) -- (git.west);
       \draw (console.north) -- (git.south);
-      \draw (rstudio.north) -- (git.east);
-      \draw ($(github.north east) - (30, 0)$) .. controls +(50, 20)
+      \draw (guiapp.north) -- (git.east);
+      \draw ($(github.north east) - (20, 0)$) .. controls +(40, 20)
         and ($(git.south west) - (40, 25)$) .. (git.south west);
       \draw ($(gitlab.north west) + (15, 0)$) .. controls +(-25, 20)
         and ($(git.south west) - (40, 25)$) .. (git.south west);

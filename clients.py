@@ -35,7 +35,7 @@ class ClientsSlide(Slide):
             git,
             console,
             vscode,
-            rstudio,
+            guiapp,
             github,
             gitlab,
             codeberg,
@@ -50,7 +50,7 @@ class ClientsSlide(Slide):
         STEP()
 
         vscode.on()
-        rstudio.on()
+        guiapp.on()
         STEP()
 
         github.on()
